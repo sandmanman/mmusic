@@ -1,0 +1,13 @@
+{
+  "sources": [
+    "AppleMusicClient",
+    "AudiusMusicClient",
+    "SoundCloudMusicClient",
+    "SpotifyMusicClient",
+    "TIDALMusicClient",
+    "YouTubeMusicClient"
+  ],
+  "size_per_source": 10,
+  "source_timeout": 25,
+  "download_dir": "C:\\Users\\Administrator\\Documents\\deepseek-harness\\default-workspace\\musicdl_outputs"
+}

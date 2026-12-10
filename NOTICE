@@ -1,0 +1,34 @@
+# NOTICE
+
+## Third-party components
+
+### musicdl
+
+This project is a user interface built **on top of** [musicdl](https://github.com/CharlesPikachu/musicdl)
+by Zhenchao Jin (CharlesPikachu), installed from PyPI (`musicdl==2.14.2`).
+
+- Repository: https://github.com/CharlesPikachu/musicdl
+- License: **PolyForm Noncommercial License 1.0.0**
+- Copyright: Zhenchao Jin
+
+`musicdl` is **not** bundled in this repository; it is installed at runtime from PyPI.
+Using this project therefore means using `musicdl`, and you must comply with its
+non-commercial license and its own disclaimer.
+
+## What this repository adds
+
+The MIT-licensed code in this repository is the UI/UX layer only:
+
+- `musicdl_web.py` — local HTTP service (search, streaming proxy, download jobs,
+  recommendations, playlist loading)
+- `web/` — single-page front end (HTML/CSS/JS)
+- `musicdl_cli.py`, `musicdl_tui.py` — CLI/TUI wrappers with log-directory handling
+- launcher scripts, examples and docs
+
+## Disclaimer
+
+This project is for learning and personal research only. It does not host, store
+or distribute any copyrighted content. All audio is fetched from publicly
+accessible endpoints of the respective platforms. Respect the terms of service of
+each platform and do not use this project to bypass paywalls, DRM or licensing
+restrictions.

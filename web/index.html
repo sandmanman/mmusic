@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>musicdl · 播放器</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<div class="ambient" id="ambient"></div>
+<div class="ambient-veil"></div>
+
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark">♪</div>
+      <div class="brand-text"><b>musicdl</b><span>player</span></div>
+    </div>
+
+    <div class="rail-block">
+      <p class="rail-label">浏览</p>
+      <nav class="nav">
+        <button class="nav-item" id="discoverBtn"><span class="nav-dot"></span>推荐歌单</button>
+      </nav>
+    </div>
+
+    <div class="rail-block">
+      <p class="rail-label">音源组合</p>
+      <nav class="nav" id="presetBar"></nav>
+    </div>
+
+    <div class="rail-block grow">
+      <p class="rail-label">已启用 <span class="count" id="srcCount">0</span></p>
+      <div class="tags" id="sourceTags"></div>
+      <button class="link" id="manageBtn">管理音源</button>
+    </div>
+
+    <div class="rail-block">
+      <p class="rail-label">下载目录</p>
+      <p class="dir" id="dirValue">…</p>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <form class="search" id="searchForm">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+      </svg>
+      <input id="q" type="search" placeholder="搜索歌曲、歌手、专辑" autocomplete="off" spellcheck="false" />
+      <button type="submit" id="searchBtn">搜索</button>
+    </form>
+
+    <div class="listbar" id="listbar">
+      <span class="status" id="status">输入关键词开始搜索</span>
+      <div class="listbar-right">
+        <label class="check"><input type="checkbox" id="selectAll" /><span>全选</span></label>
+        <button class="ghost" id="downloadSelected" disabled>下载选中</button>
+        <button class="icon-btn" id="settingsBtn" title="设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7 19.4a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 2 15a1.7 1.7 0 0 0-1.6-1H.3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 2 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 7 4.6h.1A1.7 1.7 0 0 0 8 3V2.8a2 2 0 1 1 4 0V3a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 19.4 9v.1a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.6 1z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="listarea" id="searchView">
+      <div class="listwrap" id="listwrap">
+        <ul class="list" id="list"></ul>
+      </div>
+      <div class="empty" id="emptyState">
+        <div class="empty-art">♪</div>
+        <p>搜索你想听的第一首歌</p>
+        <span>支持酷我、千千、网易云、QQ、酷狗等 57 个音源</span>
+      </div>
+      <div class="scrollbar" id="scrollbar" aria-hidden="true">
+        <div class="scroll-thumb" id="scrollThumb"></div>
+      </div>
+    </div>
+
+    <section class="discover" id="discoverView" hidden>
+      <div class="discover-head">
+        <div>
+          <h2>推荐歌单</h2>
+          <p class="discover-sub">网易云和 Audius 的卡片可直接载入播放器；QQ 点开跳转，或复制命令批量下载</p>
+        </div>
+        <button class="ghost small" id="refreshDiscover">刷新</button>
+      </div>
+      <div id="discoverBody"></div>
+    </section>
+  </main>
+</div>
+
+<footer class="player">
+  <div class="np">
+    <div class="np-art no-cover" id="npArt"><span>♪</span></div>
+    <div class="np-text">
+      <div class="np-title" id="npTitle">未在播放</div>
+      <div class="np-sub" id="npSub">选择一首歌开始</div>
+    </div>
+  </div>
+
+  <div class="np-controls">
+    <button class="ctrl" id="prevBtn" aria-label="上一首">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14l-11-7z" /></svg>
+    </button>
+    <button class="ctrl main" id="playBtn" aria-label="播放">
+      <svg class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+    </button>
+    <button class="ctrl" id="nextBtn" aria-label="下一首">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z" /></svg>
+    </button>
+  </div>
+
+  <div class="np-seek">
+    <span id="curTime">0:00</span>
+    <input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="进度" />
+    <span id="durTime">0:00</span>
+  </div>
+
+  <div class="np-vol">
+    <button class="ctrl tiny" id="muteBtn" aria-label="静音">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2-3.7v7.4a4.5 4.5 0 0 0 2-3.7zM14.5 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z" /></svg>
+    </button>
+    <input id="vol" type="range" min="0" max="100" value="85" aria-label="音量" />
+  </div>
+
+  <button class="ghost dl-current" id="downloadCurrent" disabled>下载本曲</button>
+  <audio id="audio" preload="metadata"></audio>
+</footer>
+
+<div class="scrim" id="settingsModal" hidden>
+  <div class="sheet">
+    <header>
+      <h2>设置</h2>
+      <button class="x" id="closeModal" aria-label="关闭">✕</button>
+    </header>
+
+    <section>
+      <p class="sheet-label">下载目录</p>
+      <div class="inline">
+        <input id="dirInput" type="text" placeholder="D:\Music" />
+        <button id="saveDir">保存</button>
+      </div>
+      <p class="hint" id="dirHint"></p>
+    </section>
+
+    <section>
+      <p class="sheet-label">每个平台取多少条结果</p>
+      <input id="sizeInput" type="number" min="1" max="50" value="6" />
+    </section>
+
+    <section>
+      <p class="sheet-label">单个音源最长等待（秒）</p>
+      <input id="timeoutInput" type="number" min="3" max="90" value="25" />
+      <p class="hint">到点还没返回的音源直接跳过，不拖住整次搜索。酷我/千千只要 5~10 秒；网易云、QQ、酷狗通常 45~80 秒，需要它们就把这里调到 60 以上。</p>
+    </section>
+
+    <section>
+      <p class="sheet-label">音源 <span class="count" id="pickedCount">0</span></p>
+      <div class="presets" id="presetButtons"></div>
+      <div class="grid" id="sourcesGrid"></div>
+    </section>
+
+    <footer class="sheet-foot">
+      <button class="ghost" id="cancelBtn">取消</button>
+      <button id="saveSources">应用</button>
+    </footer>
+  </div>
+</div>
+
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
